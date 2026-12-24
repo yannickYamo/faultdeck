@@ -431,7 +431,7 @@ export function mountWorkspace(root) {
   root.innerHTML = `<section class="workspace"><h1>Where did the agent fail?</h1>
  ${providerPanel()}
  ${recordedPanel()}
- <p class="own">Open a Faultdeck JSONL or OpenTelemetry JSON export. Files stay in this tab. Compare by workflow and case ID using default limits.</p>
+ <div class="row own"><p>Open a Faultdeck JSONL or OpenTelemetry JSON export. Files stay in this tab. Compare by workflow and case ID using default limits.</p>${runs.length ? '<button id="clear">Clear data</button>' : ""}</div>
  <div class="row tools">${selectFile("base", "Open baseline")}${local.base.length ? selectFile("candidate", "Compare candidate") : ""}
  ${local.candidate.length ? selectFile("contract", "Outcome contract") : ""}
  ${runs.length && !local.provider && !local.recorded ? selectFile("ledger", local.candidate.length ? "Candidate receipts" : "Baseline receipts") : ""}
@@ -439,7 +439,7 @@ export function mountWorkspace(root) {
  <button id="trial">Compare three policies</button>
  <button id="sample">Try booking incident</button>
  ${local.base[0]?.traceId === "booking-demo" ? '<button id="sample-fix">Compare recovery</button>' : ""}
- ${runs.length ? '<button id="clear">Clear data</button>' : ""}</div>
+ </div>
  <p role="alert">${esc(local.error)}</p>
  ${runs.length ? diffRows() + summaryRows(runs, local.candidate.length ? "Candidate" : "Baseline") + inspector(runs) : ""}
  </section>`;
