@@ -3,9 +3,9 @@
 [![CI](https://github.com/yannickYamo/faultdeck/actions/workflows/browser.yml/badge.svg)](https://github.com/yannickYamo/faultdeck/actions/workflows/browser.yml)
 [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-**Faultdeck is a small tool for testing what an AI agent does when a write times out. An agent books a room, the call fails, and the agent retries. Did the hotel get one booking or two? The agent can't know, and neither can its trace. Faultdeck records each attempt, joins it to the receipts the provider actually stored, and holds the release when a request ended with anything other than one booking.**
+**Faultdeck checks whether an AI agent repeated an action it had already completed. When a payment, a booking or a ticket update times out, the agent can't tell whether it went through, and a retry can charge a customer twice. Faultdeck compares what the agent did with what the other system recorded, and blocks a release that causes duplicates or drops the action entirely.**
 
-On 152 runs of the real SDK against a local SQLite provider, with 9 kinds of timeout and dropped connection, 4 retry policies and 2 providers, 27 runs booked twice and 18 booked nothing. In all 27 doubles the agent held a receipt and reported success. From the trace alone Faultdeck flagged every one of the 27 as a risky retry, along with 45 runs that had booked exactly once, and could confirm none of them. With the provider's ledger joined in, it confirmed 27 of 27 and raised no false alarm. On the same runs, promptfoo's built-in trajectory check caught the same 27 and flagged 63 runs that were fine. These are injected faults on a local database, not production traffic. Every number, the weak ones included, is in [EVALS.md](EVALS.md).
+I tested it on 152 runs against a local database, with an error injected before or after each action was saved. 27 runs created a duplicate and 18 created nothing. The agent reported success in all 27 duplicates. Faultdeck confirmed all 27 with no false alarm once it had the database's records. Without them it could only flag 72 retries as risky, and 45 of those had caused no harm. On the same runs, promptfoo's built-in check caught the same 27 and also flagged 63 runs that were fine. These are injected errors on a local database, not production traffic. Every number, the weak ones included, is in [EVALS.md](EVALS.md).
 
 ![36 recorded runs in the app: 12 risky retries, and 6 confirmed duplicates once the provider's receipts are added](media/workspace.png)
 
@@ -13,7 +13,7 @@ The CLI and the Node SDK have no runtime dependencies and need Node 22.13+. The 
 
 ## What it is
 
-You wrap the tool calls that change something outside your agent: a booking, a refund, a ticket. Faultdeck records each attempt with the operation it belongs to and the receipt it got back, if it got one. Later you hand it the provider's own record of what was stored. You get back each run with its findings: a write retried while its outcome was unknown, two receipts for one operation, a booking that never happened.
+You wrap the tool calls that change something outside your agent: a booking, a refund, a ticket. Faultdeck records each attempt with the operation it belongs to and the receipt it got back, if it got one. Later you hand it the provider's own record of what was stored. You get back each run with its findings: a write retried while its outcome was unknown, two receipts for one operation, an action that never happened.
 
 There are three parts. An SDK for Node and Python that records attempts. A CLI that diagnoses a batch of traces, joins a ledger, runs your agent against failing tools and gates CI. And one offline HTML file that shows all of it, with no server and no account.
 
@@ -21,17 +21,17 @@ It isn't a tracing platform, an eval dashboard or a durable execution engine. It
 
 ## Why you'd use it
 
-A timeout on a write means two different things. The request never arrived, or it arrived and only the reply was lost. Retry both and someone gets two rooms. Stop on both and someone gets none. The fix depends on which one it was, and the agent sees the same error either way.
+A timeout on a write means two different things. The request never arrived, or it arrived and only the reply was lost. Retry in both cases and some customers are charged twice. Stop in both cases and some requests are never completed. The fix depends on which one it was, and the agent sees the same error either way.
 
-So the usual checks pass. The agent finished. It holds a receipt. Its transcript reads fine. In the benchmark the agent reported success in 27 of 27 runs that double-booked.
+The usual checks don't catch this. The agent finishes, holds a confirmation and reports success. In the benchmark it reported success in all 27 runs that created a duplicate.
 
-**Stopping retries is not the safe choice it looks like.** On the same 152 runs, never retrying ended every duplicate and left 18 customers with no booking. A metric that counts only duplicates would call that policy perfect.
+**Never retrying is not safe either.** On the same 152 runs it removed every duplicate and left 18 requests with nothing done. A metric that counts only duplicates would rate that policy as perfect.
 
 Faultdeck keeps the two failures apart. A risky retry is a finding you can see in the trace. A duplicate is a finding that needs the provider's receipts, and Faultdeck won't claim one without them.
 
-**Three people keep showing up as the ones who need this.** A platform engineer who owns retries and gets paged for the double charge. A support or operations lead deciding whether an agent may issue refunds on its own. An engineer who has shipped a fix for a duplicate and wants proof it didn't break the bookings that used to work.
+**Three people need this.** A platform engineer who owns retries and is called when a customer is charged twice. A support or operations lead deciding whether an agent may issue refunds on its own. An engineer who has shipped a fix for a duplicate and wants proof it didn't break the bookings that used to work.
 
-If your agent only reads, you don't need any of this. It earns its keep the first time an agent is allowed to move money or change a record.
+If your agent only reads data, you don't need this. It matters once an agent can move money or change a record.
 
 ## How to use it
 
@@ -70,7 +70,7 @@ unresolved    high       Write outcome unknown                  reserve   12 tra
 no-key        warning    Write without a recorded key           reserve   18 traces
 ```
 
-That is a condensed view of the JSON it prints for the saved runs in `reports/provider/`. Twelve retries went out while the first attempt was unresolved. Nothing here says a booking was doubled, because the trace doesn't know.
+That is a condensed view of the JSON it prints for the saved runs in `reports/provider/`. Twelve retries went out while the first attempt was unresolved. Nothing here says a duplicate was created, because the trace can't show that.
 
 Third, add the provider's record. Export one row per trace, tool and operation, with the receipts the provider stored:
 
@@ -87,7 +87,7 @@ npx faultdeck diagnose joined.jsonl
 duplicate-effect   critical   Two effects for one operation   reserve   6 traces
 ```
 
-Six of the twelve retries doubled a booking. The other six were harmless. A receipt added afterwards never excuses the retry, so both findings stay.
+Six of the twelve retries created a duplicate. The other six caused no harm. A receipt added afterwards never excuses the retry, so both findings stay.
 
 To stop a release on it, write down what each case must end with and run the gate:
 
@@ -99,7 +99,7 @@ The contract names each case, the checks it must pass and how many receipts each
 
 ## How it works
 
-Five steps, and the line between the second and the third is the whole design.
+Five steps. The important split is between the second and the third: what the trace shows, and what the provider recorded.
 
 1. The SDK records what the agent saw: each attempt, its operation id, and a receipt only when a reply came back. A timeout or a dropped connection on a write is recorded as an unknown outcome.
 2. Code reads the trace. A second attempt at a write whose first outcome is still unknown is a risky retry. That is all a trace can prove.
@@ -133,7 +133,7 @@ Five steps, and the line between the second and the third is the whole design.
                            +------------------+
 ```
 
-**The agent's account is never the evidence.** It says what it tried. The provider says what happened.
+**The agent's own report is not treated as evidence.** The trace shows what the agent tried, and the provider's records show what happened.
 
 ## An example
 
@@ -170,7 +170,7 @@ In the app, **Workspace → Trace a lost reply** shows the first half of this on
 
 I wanted to know whether I would give a refund agent write access. So I built a simulator with 16 refund cases and ran two small local models through it, 256 recorded runs in all. With no protection, Llama 3.2 1B paid twice in 14 of 32 runs. With a check at the payment step it paid twice in none, and it still finished the job correctly in only 10 of 32. I kept autonomous refunds off. The full tables are in [RESULTS.md](RESULTS.md), and the app opens on that simulator.
 
-What stayed with me was the timeout. Every policy I tried was a guess about something the agent could not see.
+The timeout was the hard part. Every policy I tried had to guess at something the agent could not see.
 
 **The design is mostly a record of my own mistakes.** The first version said it could find a duplicate in a trace. An independent review ran a real lost reply through the SDK: the provider had stored two receipts and Faultdeck reported a risky retry, the same as for a harmless one. The two receipts had only ever shown up in my simulator, because its fake tool wrote the hidden commit into the trace. That is why the ledger join exists and why the trace alone is never allowed to say "duplicate".
 
@@ -180,21 +180,21 @@ The same review found that only two error names counted as a timeout, so a retry
 
 Read from each project's own pages on 2026-12-23. The open job is narrow: after a failed write, say how many times the effect happened, and hold the release if the answer isn't one.
 
-| Tool | What it is for | Does it say whether the write happened twice? |
+| Tool | What it is for | Does it say whether the action was repeated? |
 |---|---|---|
 | Tracing and eval platforms such as Langfuse, LangSmith, Arize Phoenix and Braintrust | Storing and searching traces, datasets, scored experiments | Not from the trace. A trace holds what the client saw, and the client never saw the first receipt. Keep using them. Faultdeck reads an OpenTelemetry export |
-| [promptfoo trajectory assertions](https://www.promptfoo.dev/docs/configuration/expected-outputs/) | Checking which tools a traced run used, with what arguments, in what order, how many times | Partly, and measured. A step count caps how often a write appears. On the 152 benchmark runs it caught all 27 doubles and flagged 63 good runs. Faultdeck with the ledger caught 27 and flagged none. [The run is in EVALS.md](EVALS.md#against-promptfoo-on-the-same-runs) |
+| [promptfoo trajectory assertions](https://www.promptfoo.dev/docs/configuration/expected-outputs/) | Checking which tools a traced run used, with what arguments, in what order, how many times | Partly, and measured. A step count caps how often a write appears. On the 152 benchmark runs it caught all 27 duplicates and flagged 63 good runs. Faultdeck with the ledger caught 27 and flagged none. [The run is in EVALS.md](EVALS.md#against-promptfoo-on-the-same-runs) |
 | [Temporal](https://docs.temporal.io/activities) and other durable execution engines | Running each step to completion, with automatic retries | They prevent, they don't test. Temporal's docs recommend an activity "be idempotent, so retries can be processed without duplicate side effects". Whether your provider honours the key is still yours to prove |
 | [faultline](https://github.com/pritichaudhariii/faultline), [agent-reliability](https://github.com/karthikrshet/agent-reliability) | Fault injection for agent tool calls, with a timeout before and after the commit, duplicate counts and a CI gate | Yes, inside their own sandbox world. Neither README describes reading traces from a running agent or joining a provider's ledger |
 | **Faultdeck** | Tying each attempt to the provider's receipts, comparing retry policies, gating on the outcome | Yes, once the ledger is joined. Without it, it says "risky retry" and stops there |
 
 For how models themselves behave under these faults, the best measurement I know is [Where Does Exactly-Once Live?](https://arxiv.org/abs/2609.29095): 25,930 episodes across nine models, graded against a ledger of committed effects. Faultdeck is the small tool you run on your own agent. It is not that study.
 
-These work together. Trace with whatever you already use, run steps on a durable engine if you have one, and use Faultdeck for the one check that needs the provider's side of the story.
+These work together. Trace with whatever you already use, run steps on a durable engine if you have one, and use Faultdeck for the one check that needs the provider's records.
 
 ## What it doesn't do yet
 
-It can't confirm a duplicate without the provider's ledger. If you can't export what the provider stored, you get the risky-retry flag, and in the benchmark 45 of its 72 flags were on runs that had booked exactly once.
+It can't confirm a duplicate without the provider's ledger. If you can't export what the provider stored, you get the risky-retry flag, and in the benchmark 45 of its 72 flags were on runs that had completed the action exactly once.
 
 It trusts what it is given. A write that isn't labelled as a write is invisible. A ledger that is incomplete or wrong produces a confident wrong answer. The join checks coverage and contradictions. It can't check honesty.
 
@@ -224,5 +224,3 @@ SIMULATOR.md         the app and CLI reference ENTERPRISE.md  a staged rollout p
 ```
 
 Licensed MIT.
-
-Faultdeck doesn't make a retry safe. It shows you which ones weren't, with the receipt to prove it.
