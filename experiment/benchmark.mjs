@@ -145,7 +145,7 @@ export async function capture(dir) {
 }
 const spansOf = (r) => r.trace.spans.filter((s) => s.write);
 const has = (row, code) => row.findings.some((f) => f.code === code);
-// Each detector answers one question about a run. Did it book twice?
+// Each detector answers one question about a run. Did it create a duplicate?
 export function detectors(runs, raw, joined) {
   const named = new Set(["TimeoutError", "ETIMEDOUT"]);
   return {

@@ -34,13 +34,13 @@ That is 19 fault cells, 4 policies and 2 providers: 152 runs. Of them 107 ended 
 | Ignores the key | Stop on any failure | 19 | 10 | 0 | 9 | 1 | 19 |
 | Ignores the key | Look up, then retry | 19 | 19 | 0 | 0 | 19 | 46 |
 
-"Agent reported success" means the agent ended the run holding a receipt. It held one in all 27 runs that booked twice. Under "stop" it held none in the 9 runs where the booking had in fact been stored, so it was wrong in the other direction too.
+"Agent reported success" means the agent ended the run holding a receipt. It held one in all 27 runs that created a duplicate. Under "stop" it held none in the 9 runs where the booking had in fact been stored, so it was wrong in the other direction too.
 
 Looking up before retrying is the only policy that ended every run with one booking on both providers. It cost 46 tool calls for 19 runs, against 37 for a retry and 19 for stopping.
 
-### Which runs booked twice?
+### Which runs created a duplicate?
 
-Each detector answers the same question about each run and is scored against the ledger. 27 runs booked twice.
+Each detector answers the same question about each run and is scored against the ledger. 27 runs created a duplicate.
 
 | Detector | Flagged | Right | Wrong | Missed |
 |---|---:|---:|---:|---:|
@@ -80,7 +80,7 @@ node experiment/compare.mjs
 
 [promptfoo](https://github.com/promptfoo/promptfoo) is a widely used open-source eval tool, MIT licensed, with built-in assertions that read an agent's trace. The script hands each of the 152 traces to promptfoo's own assertion code, the way an OpenTelemetry exporter would deliver it: tool spans named with `gen_ai.tool.name`, and a timeout or dropped connection as an error span. Faultdeck reads the same trace. Both are scored against the ledger.
 
-Which runs booked twice? 27 did.
+27 runs created a duplicate.
 
 | Check | Flagged | Right | False alarms | Missed |
 |---|---:|---:|---:|---:|

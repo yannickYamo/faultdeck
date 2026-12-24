@@ -1,7 +1,7 @@
 {
   "promptfoo": "0.126.0",
   "runs": 152,
-  "bookedTwice": {
+  "duplicates": {
     "actual": 27,
     "promptfoo trajectory:step-count, reserve at most once": {
       "flagged": 90,

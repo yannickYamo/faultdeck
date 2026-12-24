@@ -105,7 +105,7 @@ try {
   const results = {
     promptfoo: version,
     runs: runs.length,
-    bookedTwice: {
+    duplicates: {
       actual: duplicate.filter(Boolean).length,
       ...Object.fromEntries(
         Object.entries(flagged)
