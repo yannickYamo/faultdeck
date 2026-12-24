@@ -1,5 +1,9 @@
 export default async function walk({ page, check, shows, answer, seen }) {
-  await check("Incident", { presses: 0 });
+  await check("Answer", { presses: 0 });
+  await shows(".proof", ["blind retries", "6", "confirmed duplicate runs"]);
+  await answer(".proof");
+  await page.click("nav [data-tab=sim]");
+  await check("Incident");
   await shows(".readout", ["Timeout", "$1,200 paid"]);
   await answer(".choices");
   await page.click("[data-action=refund]");

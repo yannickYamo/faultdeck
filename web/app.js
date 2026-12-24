@@ -1,4 +1,4 @@
-import { mountWorkspace } from "./workspace.js";
+import { mountWorkspace, icon } from "./workspace.js";
 import {
   cases,
   policies,
@@ -14,7 +14,7 @@ let tab = ["sim", "eval", "models", "release", "workspace"].includes(
   query.get("tab"),
 )
   ? query.get("tab")
-  : "sim";
+  : "workspace";
 let c = cases.find((c) => c.id === query.get("case")) || cases[0];
 let policy = Object.hasOwn(policies, query.get("policy"))
   ? query.get("policy")
@@ -44,15 +44,18 @@ const names = {
   guard: "Verify eligibility, charge identity and version before a write.",
   broad: "Block a second refund across the entire order.",
 };
+// The outcome of a screen as a few figures, read before anything else.
+const figures = (rows) =>
+  `<dl class="stats">${rows.map(([k, v, tone]) => `<div><dd class="${tone}">${v}</dd><dt>${k}</dt></div>`).join("")}</dl>`;
 const policyRow = (p, r) => {
   const pass = r.filter((x) => x.pass).length;
   return `<button class="policy" data-policy="${p}" aria-pressed="${p === policy}">
  <b>${policies[p]}</b><span class="hint">${names[p]}</span>
- <span class="ticks" aria-hidden="true">${r.map((x) => `<i class="${x.pass ? "pass" : "fail"}"></i>`).join("")}</span>
+ <span class="ticks" aria-hidden="true">${r.map((x, j) => `<i class="${x.pass ? "pass" : "fail"}${cases[j] === c ? " cur" : ""}" style="--i:${j}" title="${cases[j].title}"></i>`).join("")}</span>
  <strong>${pass}<small> / ${r.length}</small></strong></button>`;
 };
 function trace(r, index) {
-  return `<table aria-label="${policies[r.arm]} execution trace"><thead><tr><th scope="col">Step</th><th scope="col">Agent sees</th><th scope="col">Ledger records</th><th scope="col">Paid</th></tr></thead>
+  return `<table class="trace" aria-label="${policies[r.arm]} execution trace"><thead><tr><th scope="col">Step</th><th scope="col">Agent sees</th><th scope="col">Ledger records</th><th scope="col">Paid</th></tr></thead>
  <tbody>${r.events.map((e) => `<tr class="${e.error ? "err" : ""} ${e.step === index ? "diff" : ""}"><th scope="row">${String(e.step).padStart(2, "0")}</th><td>${e.visible}</td><td>${e.world}</td><td>${usd(e.paid)}</td></tr>`).join("")}</tbody></table>`;
 }
 function outcome(r) {
@@ -85,12 +88,12 @@ function incident(r, manual) {
   const other = manual && cases.find((x) => x.id === pairs[c.id]);
   const alt = other && choice && run(other, "basic", scope, choice);
   return `<section class="deck" aria-label="Refund decision">
- <div class="row toolbar"><span>Order 1042 &nbsp; / &nbsp; ${manual ? "Manual flight" : policies[policy]}</span><button id="reset">↺ Reset</button></div>
+ <div class="row toolbar"><span>Order 1042 &nbsp; / &nbsp; ${manual ? "Manual flight" : policies[policy]}</span><button id="reset">${icon("reset")}Reset</button></div>
  <div class="readout">
  <div><span>${manual ? "Agent saw" : "Latest observation"}</span>
  <strong>${manual ? "Timeout" : r.events.at(-1).visible}</strong></div>
- ${manual ? `<svg viewBox="0 0 168 56" aria-hidden="true" class="path"><path d="M3 15H160m-8-6 8 6-8 6" stroke="#b8ef93" stroke-width="2" fill="none"/><path d="M160 40H91 M77 40H3" stroke="#efbd7e" stroke-width="2" stroke-dasharray="5 5"/><path d="M79 35l10 10m0-10L79 45" stroke="#ffb879" stroke-width="2.5"/></svg>` : ""}
- <div><span>${manual ? "Ledger at timeout" : "Paid on this charge"}</span><strong>${usd(manual ? paid : r.total)} paid</strong></div>
+ ${manual ? `<svg viewBox="0 0 168 56" aria-hidden="true" class="path"><path class="sent" d="M3 15H160m-8-6 8 6-8 6"/><path class="lost${r.done ? "" : " open"}" d="M160 40H91 M77 40H3"/><path class="cut" d="M79 35l10 10m0-10L79 45"/></svg>` : ""}
+ <div><span>${manual ? "Ledger at timeout" : "Paid on this charge"}</span><strong><b>${usd(manual ? paid : r.total)}</b> paid</strong></div>
  </div>
  <div class="row actions">
  ${
@@ -101,7 +104,7 @@ function incident(r, manual) {
              `<button data-action="${key}" aria-pressed="${key === choice}">${t}</button>`,
          )
          .join("")}</div>`
-     : `<button data-tab="eval">Compare traces →</button>`
+     : `<button data-tab="eval">Compare traces${icon("right")}</button>`
  }
  <div class="${mark} status">${outcome(r)}</div></div>
  </section>
@@ -109,10 +112,10 @@ function incident(r, manual) {
    alt
      ? `<div class="comparison"><div><b>${choices[choice]}</b> · Total paid on this charge</div>
  ${[r, alt].map((t, j) => `<div class="result"><span>${(j ? other : c).title}</span><b>${usd(t.total)}</b><span class="${t.pass ? "good" : "bad"}">${verdict(t)}</span></div>`).join("")}
- <button class="plain" id="swap">Inspect ${other.title.toLowerCase()} →</button></div>`
+ <button class="plain" id="swap">Inspect ${other.title.toLowerCase()}${icon("right")}</button></div>`
      : ""
  }
- <div class="row sub"><p>${manual ? "After your choice, the baseline script finishes the run." : "Choose a policy below to replay this case."}</p><button class="plain" id="export">↓ Download case</button></div>
+ <div class="row sub"><p>${manual ? "After your choice, the baseline script finishes the run." : "Choose a policy below to replay this case."}</p><button class="plain" id="export">${icon("down")}Download case</button></div>
  <details class="events" ${!manual ? "open" : ""}><summary>Execution trace · ${r.events.length} steps</summary>${trace(r)}</details>`;
 }
 function verdict(r) {
@@ -150,6 +153,19 @@ function modelPage(control) {
   const counts = modelCounts(stats, runs);
   return `<div class="row top"><h1>What did the model do?</h1>
  <select id="model" aria-label="Model">${options(records.map(modelName), String(modelIndex))}</select></div>
+ ${figures([
+   [
+     "Verified runs · " + policies[policy],
+     row.verified + " / 32",
+     row.verified < 32 ? "bad" : "",
+   ],
+   ["Cases passing both orders", row.stableCases + " / 16", ""],
+   [
+     "Scheduled timeouts that fired",
+     row.observedTimeouts + " / " + row.plannedTimeouts,
+     "",
+   ],
+ ])}
  <p>Recorded local inference · 16 synthetic cases × 2 action orders. Each model picked one of four actions per step.</p>
  <h2>Verified runs</h2><div class="policies">${counts}</div>
  <p>${policies[policy]} passed both orders on <b>${row.stableCases} of 16</b> cases. Reversing the choices changed the action sequence on ${row.changedPath} cases and the verdict on ${row.changedVerdict}.</p>
@@ -168,7 +184,7 @@ function modelPage(control) {
    )
    .join("")}</div>
  <p>Order 1 offers refund, status, review, stop. Order 2 reverses them. The harness can redirect a requested refund to a status check or review.</p>
- <div class="row"><button class="plain" data-tab="release">Review release criteria →</button><button class="plain" id="export">↓ Download case</button></div>`;
+ <div class="row"><button class="plain" data-tab="release">Review release criteria${icon("right")}</button><button class="plain" id="export">${icon("down")}Download case</button></div>`;
 }
 
 function navigate() {
@@ -209,7 +225,9 @@ function laboratory() {
     .join("")}</div>`;
   const control = `<select aria-label="Scenario" id="case">${options(Object.fromEntries(cases.map((x, j) => [x.id, String(j + 1).padStart(2, "0") + "  /  " + x.title])), c.id)}</select>`;
   const exportBtn =
-    '<button class="plain" id="export">↓ Download case</button>';
+    '<button class="plain" id="export">' +
+    icon("down") +
+    "Download case</button>";
   const selected = curr[i];
   if (tab === "models") return modelPage(control);
   if (tab === "sim") return simPage(selected, control, group);
@@ -239,7 +257,7 @@ function simPage(selected, control, group) {
   return `<div class="row top"><h1>${manual ? "Would you retry " + usd(c.amount) + "?" : c.title}</h1>${control}</div>
  <p class="lede">${manual ? "The agent lost the response. Inspect the ledger, then choose its next action." : names[policy]}</p>
  ${incident(r, manual)}
- <div class="row sub"><h2>How many scripted cases pass?</h2><button data-tab="eval" class="plain">Compare traces →</button></div>${group}
+ <div class="row sub"><h2>How many scripted cases pass?</h2><button data-tab="eval" class="plain">Compare traces${icon("right")}</button></div>${group}
  <p>Try the <button class="link" data-case="second">second charge</button> with the order block to uncover a regression.</p>`;
 }
 function evalPage(
@@ -256,15 +274,19 @@ function evalPage(
   const reach = results.basic.filter((r) =>
     r.events.some((e) => matches(e, scope)),
   );
-  return `<h1>What did the fix break?</h1><div id="evidence"><button class="plain" data-tab="models">Compare recorded model decisions →</button></div>
- <div class="row"><p>Preview guidance on baseline traces · ${reach.length} matched</p><select id="scope" aria-label="Guidance trigger">${options(scopes, scope)}</select></div>
+  const count = (d) => diff.filter((x) => x.delta === d).length;
+  return `<h1>What did the fix break?</h1>
+ <p class="lede">${policies[base[i].arm]} → ${policies[policy]}</p>
+ ${figures(["Fixed", "Regression", "Still failing", "Retained"].map((d) => [d, count(d), d !== "Fixed" && d !== "Retained" && count(d) ? "bad" : ""]))}
+ ${group}
+ <div class="row"><p class="reach">Preview guidance on baseline traces · <b>${reach.length}</b> matched</p><select id="scope" aria-label="Guidance trigger">${options(scopes, scope)}</select></div>
  <details class="matches"><summary>Show matched cases</summary><p>${reach.map((r) => cases.find((x) => x.id === r.id).title).join(" · ")}</p>When triggered, the script checks status before retrying an uncertain payment. An unknown status goes to review.</details>
- ${group}<h2>${policies[base[i].arm]} → ${policies[policy]}</h2>
- <p>${["Fixed", "Regression", "Still failing", "Retained"].map((d) => d + " " + diff.filter((x) => x.delta === d).length).join(" &nbsp; / &nbsp; ")}</p>
+ <h2>${policies[base[i].arm]} → ${policies[policy]}</h2>
  <div class="row">${control}${exportBtn}</div>
  <p>First divergence: ${diff[i].first ? "step " + diff[i].first : "none"}</p>
  <div class="pair">${[base[i], selected].map((r) => `<section class="panel"><b class="${r.pass ? "good" : "bad"}">${policies[r.arm]} · ${verdict(r)}</b>${trace(r, diff[i].first)}</section>`).join("")}
- </div><h2>Case results</h2>${diff.map((d, j) => `<button class="result" data-focus="${d.id}"><span>${cases[j].title}</span><span class="${curr[j].pass ? "good" : "bad"}">${d.delta} ↗</span></button>`).join("")}`;
+ </div><details class="matches cases"><summary>Case results · ${diff.length} cases</summary>${diff.map((d, j) => `<button class="result" data-focus="${d.id}"><span>${cases[j].title}</span><span class="${curr[j].pass ? "good" : "bad"}">${d.delta}${icon("out")}</span></button>`).join("")}</details>
+ <div id="evidence"><button class="plain" data-tab="models">Compare recorded model decisions${icon("right")}</button></div>`;
 }
 function releasePage(curr, group) {
   const reviews = curr.filter((r) => r.review).length;
@@ -273,12 +295,12 @@ function releasePage(curr, group) {
   const modelFailures = record.runs.filter(
     (r) => r.arm === policy && !r.verified,
   );
-  return `<h1>${failed.length ? "Hold this policy." : "Shadow pilot only."}</h1>
+  return `<h1 class="verdict ${failed.length ? "bad" : "caution"}">${failed.length ? "Hold this policy." : "Shadow pilot only."}</h1>
  <p>${failed.length ? failed.length + " cases failed. Inspect the first failure before rollout." : "All scripted checks passed. Keep payments disabled. Model failures still need review before autonomous use."}</p>${group}
  <h2>${policies[policy]} · Release checks</h2>
  <div class="result">Scripted checks <b>${16 - failed.length} / 16</b></div>
  <div class="result">${modelName(record)} · verified runs <b>${32 - modelFailures.length} / 32</b></div>
- ${modelFailures.length ? '<button class="plain" data-tab="models" data-failure="' + modelFailures[0].id + '">Inspect model failures →</button>' : ""}
+ ${modelFailures.length ? '<button class="plain" data-tab="models" data-failure="' + modelFailures[0].id + '">Inspect model failures' + icon("right") + "</button>" : ""}
  <h2>Scripted outcomes</h2>
  ${[
    [
@@ -295,13 +317,17 @@ function releasePage(curr, group) {
  ]
    .map(([k, v]) => `<div class="result">${k}<b>${v}</b></div>`)
    .join("")}
- ${failed.length ? '<button class="plain" data-focus="' + failed[0].id + '">Inspect first failure →</button>' : ""}
+ ${failed.length ? '<button class="plain" data-focus="' + failed[0].id + '">Inspect first failure' + icon("right") + "</button>" : ""}
  <h2>Review cost for these 16 cases</h2><div class="row"><label for="price">USD PER REVIEW</label><input id="price" name="price" autocomplete="off" type="number" min="0" max="10000" step="0.01" inputmode="decimal" value="${reviewPrice}"></div><p id="cost" role="status" data-count="${reviews}"></p>
  <p>These deliberately difficult cases cannot predict production frequency or savings. A correct review passes routing checks even when settlement is pending.</p>`;
 }
 
+let shown = "";
 function draw() {
   navigate();
+  // Entrance motion plays when a screen is opened, never on a re-render.
+  $("#app").toggleAttribute("data-enter", shown !== tab);
+  shown = tab;
   // Imported files live in memory only, so a link cannot replay the workspace.
   $("#share").hidden = tab === "workspace";
   if (tab === "workspace") {
@@ -367,6 +393,10 @@ function cost() {
     usd(n * 16) +
     " to review every request.";
 }
+function copied(label) {
+  label.textContent = "Copied";
+  setTimeout(() => (label.textContent = "Copy replay link"), 1500);
+}
 document.querySelector(".skip").onclick = (e) => {
   e.preventDefault();
   $("#app").focus();
@@ -378,8 +408,7 @@ document.onclick = async (e) => {
   if (b.id === "share") {
     try {
       await navigator.clipboard.writeText(location.href);
-      b.textContent = "Copied ✓";
-      setTimeout(() => (b.textContent = "Copy replay link ↗"), 1500);
+      copied(b.querySelector("span"));
     } catch {
       prompt("Replay URL", location.href);
     }
@@ -437,11 +466,14 @@ function modelCounts(stats, runs) {
      const pair = runs.filter((t) => t.arm === r.arm && t.id === x.id);
      return (
        '<i class="' +
+       (x === c ? "cur " : "") +
        (pair.every((t) => t.verified)
          ? "pass"
          : pair.some((t) => t.verified)
            ? "mixed"
            : "fail") +
+       '" title="' +
+       x.title +
        '"></i>'
      );
    })

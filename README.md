@@ -164,11 +164,11 @@ The benchmark runs the same policies 152 times against a real SQLite database in
 
 The 9 duplicates under an idempotency key all come from the provider that ignores the key. The trace looks the same on both providers. That is why a key in a trace is recorded as a claim and not as protection.
 
-In the app, **Workspace → Trace a lost reply** shows the first half of this on 36 saved runs. Switch between **SDK only** and **Add provider receipts** and watch six confirmed duplicates appear.
+The app opens on the first half of this, on 36 saved runs. Switch between **SDK only** and **Add provider receipts** and watch the six confirmed duplicates go and come back.
 
 ## Why I built it
 
-I wanted to know whether I would give a refund agent write access. So I built a simulator with 16 refund cases and ran two small local models through it, 256 recorded runs in all. With no protection, Llama 3.2 1B paid twice in 14 of 32 runs. With a check at the payment step it paid twice in none, and it still finished the job correctly in only 10 of 32. I kept autonomous refunds off. The full tables are in [RESULTS.md](RESULTS.md), and the app opens on that simulator.
+I wanted to know whether I would give a refund agent write access. So I built a simulator with 16 refund cases and ran two small local models through it, 256 recorded runs in all. With no protection, Llama 3.2 1B paid twice in 14 of 32 runs. With a check at the payment step it paid twice in none, and it still finished the job correctly in only 10 of 32. I kept autonomous refunds off. The full tables are in [RESULTS.md](RESULTS.md), and the **Simulator** tab in the app runs it.
 
 The timeout was the hard part. Every policy I tried had to guess at something the agent could not see.
 

@@ -3,37 +3,77 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <meta
+      name="theme-color"
+      media="(prefers-color-scheme: dark)"
+      content="#090b10"
+    />
+    <meta
+      name="theme-color"
+      media="(prefers-color-scheme: light)"
+      content="#f2f4f7"
+    />
     <title>Faultdeck — Agent flight simulator</title>
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
     <a href="#app" class="skip">Skip to simulator</a>
     <header>
-      <div class="wrap bar">
-        <strong
-          ><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
-            <rect width="32" height="32" rx="8" fill="#193933" />
+      <strong class="brand"
+        ><svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" />
+          <path d="M5 22L15 6h12l-3 5h-7l-2 3h7l-3 5h-7l-2 3Z" /></svg
+        >Faultdeck</strong
+      >
+      <nav aria-label="Faultdeck">
+        <button data-tab="workspace">
+          <svg class="i" viewBox="0 0 16 16" aria-hidden="true">
             <path
-              d="M5 22L15 6h12l-3 5h-7l-2 3h7l-3 5h-7l-2 3Z"
-              fill="#bcf58c"
+              d="M2.5 4.5a1 1 0 0 1 1-1h2.8l1.5 1.5h4.7a1 1 0 0 1 1 1v5.5a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1z"
             /></svg
-          >Faultdeck</strong
-        >
-        <nav aria-label="Faultdeck">
-          <button data-tab="workspace">Workspace</button
-          ><button data-tab="sim">Simulator</button
-          ><button data-tab="eval">Evaluations</button
-          ><button data-tab="models">Models</button
-          ><button data-tab="release">Release</button>
-        </nav>
-        <span class="badge">Scripted sandbox</span>
+          >Workspace</button
+        ><button data-tab="sim">
+          <svg class="i" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M2.5 5.5h11M10.5 2.5l3 3-3 3M13.5 10.5h-4M6.5 10.5h-4" />
+            <path d="M7 9.5l2 2M9 9.5l-2 2" /></svg
+          >Simulator</button
+        ><button data-tab="eval">
+          <svg class="i" viewBox="0 0 16 16" aria-hidden="true">
+            <path
+              d="M2.5 4.5l1.2 1.2 2-2.4M2.5 10.5l1.2 1.2 2-2.4M8.5 4.5h5M8.5 10.5h5"
+            /></svg
+          >Evaluations</button
+        ><button data-tab="models">
+          <svg class="i" viewBox="0 0 16 16" aria-hidden="true">
+            <path
+              d="M4 4h8v8H4zM6.5 6.5h3v3h-3zM6 2v2M10 2v2M6 12v2M10 12v2M2 6h2M2 10h2M12 6h2M12 10h2"
+            /></svg
+          >Models</button
+        ><button data-tab="release">
+          <svg class="i" viewBox="0 0 16 16" aria-hidden="true">
+            <path
+              d="M8 2l5 2v4c0 3-2.2 5-5 6-2.800-1-5-3-5-6V4zM6 8l1.500 1.500L10 6.500"
+            /></svg
+          >Release
+        </button>
+      </nav>
+      <div class="meta">
+        <span class="badge">Local workspace</span>
+        <button id="share">
+          <svg class="i" viewBox="0 0 16 16" aria-hidden="true">
+            <path
+              d="M6.700 9.300a2.800 2.800 0 0 0 4 0l2-2a2.800 2.800 0 0 0-4-4l-.7.7M9.300 6.700a2.800 2.800 0 0 0-4 0l-2 2a2.800 2.800 0 0 0 4 4l.7-.7"
+            /></svg
+          ><span>Copy replay link</span>
+        </button>
       </div>
     </header>
     <div id="announce" role="status" class="sr-only"></div>
-    <main class="wrap" id="app" tabindex="-1"></main>
-    <footer class="wrap">
-      Faultdeck / 01 &nbsp; · &nbsp; Synthetic cases &nbsp; · &nbsp; No real
-      money moves <button id="share">Copy replay link ↗</button>
+    <main id="app" tabindex="-1"></main>
+    <footer>
+      <span>Faultdeck / 01</span><span>Synthetic cases</span
+      ><span>No real money moves</span>
     </footer>
     <script src="./evidence.js"></script>
     <script type="module" src="./app.js"></script>

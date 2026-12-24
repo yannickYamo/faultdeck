@@ -15,6 +15,9 @@ vm.runInContext(script, win);
 const el = (s) => doc.querySelector(s);
 const click = (s) => el(s).click();
 const check = (s) => assert.ok(el("main").textContent.includes(s), s);
+// The first screen is the answer: receipts joined on the recorded runs.
+check("12 blind retries · 6 confirmed duplicate runs");
+click("nav [data-tab=sim]");
 click("[data-action=refund]");
 check("Duplicate · $1,200");
 const pairedPaid = () =>
@@ -163,6 +166,9 @@ click("#clear");
 assert.ok(!el("#original-trial"));
 click("#provider");
 check("12 blind retries · 0 confirmed duplicate runs");
+check("Proposed correction · Look up reserve before retrying it");
+check('corrected(agent, { tool: "reserve", mode: "reconcile" })');
+assert.equal(doc.querySelectorAll(".correction").length, 1);
 el("#joined-proof").focus();
 click("#joined-proof");
 check("12 blind retries · 6 confirmed duplicate runs");
