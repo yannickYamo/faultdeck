@@ -1,0 +1,8 @@
+{
+  "model": "llama-3.2-1b-instruct",
+  "weights": "Q4_K_M.gguf",
+  "started": "2026-12-23T18:52:59.950508+00:00",
+  "sha256": "6f85a640a97cf2bf5b8e764087b1e83da0fdb51d7c9fab7d0fece9385611df83",
+  "engine": "1f685427d8ba0ae8f20cadab3d2c7b3e65b1faacc42e46f8820c0e65131c31e3",
+  "protocol": "3caf6b71f3f3f29191c7636283d16a2a6f59f35912dcbeac2656e1afcd44d3d6"
+}

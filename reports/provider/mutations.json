@@ -1,0 +1,30 @@
+{
+  "seeds": 24,
+  "caught": 24,
+  "checks": {
+    "ignore false check": true,
+    "ignore absent check": true,
+    "allow arbitrary span": true,
+    "ignore effect count": true,
+    "ignore undeclared write": true,
+    "allow undeclared case": true,
+    "allow missing case": true,
+    "accept negative count": true,
+    "merge tools": true,
+    "ignore blind retry": true,
+    "ignore distinct receipts": true,
+    "ignore lookup target": true,
+    "allow failed lookup": true,
+    "remove noise floor": true,
+    "disable latency gate": true,
+    "no controls required": true,
+    "ignore contract": true,
+    "disable steering": true,
+    "no correction output check": true,
+    "disable directory restriction": true,
+    "disconnect contract": true,
+    "disable CI default": true,
+    "skip explicit contract": true,
+    "always exit success": true
+  }
+}

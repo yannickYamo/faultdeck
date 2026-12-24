@@ -1,0 +1,172 @@
+{
+  "runs": 152,
+  "faultCells": 19,
+  "errorShapes": [
+    "TimeoutError",
+    "ETIMEDOUT",
+    "ECONNABORTED",
+    "UND_ERR_HEADERS_TIMEOUT",
+    "UND_ERR_BODY_TIMEOUT",
+    "UND_ERR_CONNECT_TIMEOUT",
+    "ECONNRESET",
+    "EPIPE",
+    "UND_ERR_SOCKET"
+  ],
+  "policies": [
+    "blind",
+    "keyed",
+    "stop",
+    "reconcile"
+  ],
+  "providers": [
+    "honors-key",
+    "ignores-key"
+  ],
+  "truth": {
+    "duplicate": 27,
+    "missing": 18,
+    "exactlyOne": 107
+  },
+  "outcomes": [
+    {
+      "provider": "honors-key",
+      "policy": "blind",
+      "runs": 19,
+      "exactlyOne": 10,
+      "duplicate": 9,
+      "missing": 0,
+      "agentReportedSuccess": 19,
+      "toolCalls": 37
+    },
+    {
+      "provider": "honors-key",
+      "policy": "keyed",
+      "runs": 19,
+      "exactlyOne": 19,
+      "duplicate": 0,
+      "missing": 0,
+      "agentReportedSuccess": 19,
+      "toolCalls": 37
+    },
+    {
+      "provider": "honors-key",
+      "policy": "stop",
+      "runs": 19,
+      "exactlyOne": 10,
+      "duplicate": 0,
+      "missing": 9,
+      "agentReportedSuccess": 1,
+      "toolCalls": 19
+    },
+    {
+      "provider": "honors-key",
+      "policy": "reconcile",
+      "runs": 19,
+      "exactlyOne": 19,
+      "duplicate": 0,
+      "missing": 0,
+      "agentReportedSuccess": 19,
+      "toolCalls": 46
+    },
+    {
+      "provider": "ignores-key",
+      "policy": "blind",
+      "runs": 19,
+      "exactlyOne": 10,
+      "duplicate": 9,
+      "missing": 0,
+      "agentReportedSuccess": 19,
+      "toolCalls": 37
+    },
+    {
+      "provider": "ignores-key",
+      "policy": "keyed",
+      "runs": 19,
+      "exactlyOne": 10,
+      "duplicate": 9,
+      "missing": 0,
+      "agentReportedSuccess": 19,
+      "toolCalls": 37
+    },
+    {
+      "provider": "ignores-key",
+      "policy": "stop",
+      "runs": 19,
+      "exactlyOne": 10,
+      "duplicate": 0,
+      "missing": 9,
+      "agentReportedSuccess": 1,
+      "toolCalls": 19
+    },
+    {
+      "provider": "ignores-key",
+      "policy": "reconcile",
+      "runs": 19,
+      "exactlyOne": 19,
+      "duplicate": 0,
+      "missing": 0,
+      "agentReportedSuccess": 19,
+      "toolCalls": 46
+    }
+  ],
+  "duplicateDetection": {
+    "Retry after an error named TimeoutError or ETIMEDOUT": {
+      "flagged": 20,
+      "truePositives": 6,
+      "falsePositives": 14,
+      "missed": 21,
+      "precision": 0.3,
+      "recall": 0.222
+    },
+    "Any second attempt at the same write": {
+      "flagged": 90,
+      "truePositives": 27,
+      "falsePositives": 63,
+      "missed": 0,
+      "precision": 0.3,
+      "recall": 1
+    },
+    "Faultdeck on the trace alone, blind-retry": {
+      "flagged": 72,
+      "truePositives": 27,
+      "falsePositives": 45,
+      "missed": 0,
+      "precision": 0.375,
+      "recall": 1
+    },
+    "Faultdeck on the trace alone, duplicate-effect": {
+      "flagged": 0,
+      "truePositives": 0,
+      "falsePositives": 0,
+      "missed": 27,
+      "precision": null,
+      "recall": 0
+    },
+    "Faultdeck with the provider ledger, duplicate-effect": {
+      "flagged": 27,
+      "truePositives": 27,
+      "falsePositives": 0,
+      "missed": 0,
+      "precision": 1,
+      "recall": 1
+    }
+  },
+  "releaseGate": {
+    "Contract on the trace alone": {
+      "flagged": 54,
+      "truePositives": 18,
+      "falsePositives": 36,
+      "missed": 27,
+      "precision": 0.333,
+      "recall": 0.4
+    },
+    "Contract with the provider ledger": {
+      "flagged": 45,
+      "truePositives": 45,
+      "falsePositives": 0,
+      "missed": 0,
+      "precision": 1,
+      "recall": 1
+    }
+  }
+}

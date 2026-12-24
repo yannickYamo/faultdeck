@@ -1,0 +1,460 @@
+{
+  "count": 50,
+  "counts": {
+    "relativeOnly": 3,
+    "current": 0,
+    "positive": 50
+  },
+  "pairs": [
+    {
+      "ms": [
+        2.9148469999999946,
+        2.502243000000007
+      ],
+      "relativeOnly": false,
+      "current": false,
+      "positive": true
+    },
+    {
+      "ms": [
+        2.480429000000001,
+        2.724565999999996
+      ],
+      "relativeOnly": false,
+      "current": false,
+      "positive": true
+    },
+    {
+      "ms": [
+        2.5992570000000086,
+        2.550544000000002
+      ],
+      "relativeOnly": false,
+      "current": false,
+      "positive": true
+    },
+    {
+      "ms": [
+        2.880230999999995,
+        3.4081779999999924
+      ],
+      "relativeOnly": false,
+      "current": false,
+      "positive": true
+    },
+    {
+      "ms": [
+        2.62160999999999,
+        2.4809709999999967
+      ],
+      "relativeOnly": false,
+      "current": false,
+      "positive": true
+    },
+    {
+      "ms": [
+        2.427306999999999,
+        2.4774220000000042
+      ],
+      "relativeOnly": false,
+      "current": false,
+      "positive": true
+    },
+    {
+      "ms": [
+        2.357571000000007,
+        2.3986190000000107
+      ],
+      "relativeOnly": false,
+      "current": false,
+      "positive": true
+    },
+    {
+      "ms": [
+        2.4983290000000125,
+        2.4452990000000057
+      ],
+      "relativeOnly": false,
+      "current": false,
+      "positive": true
+    },
+    {
+      "ms": [
+        2.3748020000000167,
+        1.5797040000000209
+      ],
+      "relativeOnly": false,
+      "current": false,
+      "positive": true
+    },
+    {
+      "ms": [
+        2.4296879999999987,
+        2.3868109999999945
+      ],
+      "relativeOnly": false,
+      "current": false,
+      "positive": true
+    },
+    {
+      "ms": [
+        2.306862999999993,
+        2.2594530000000077
+      ],
+      "relativeOnly": false,
+      "current": false,
+      "positive": true
+    },
+    {
+      "ms": [
+        2.258556999999996,
+        1.3194500000000176
+      ],
+      "relativeOnly": false,
+      "current": false,
+      "positive": true
+    },
+    {
+      "ms": [
+        2.2428500000000042,
+        2.250817000000012
+      ],
+      "relativeOnly": false,
+      "current": false,
+      "positive": true
+    },
+    {
+      "ms": [
+        2.255167,
+        2.243633000000017
+      ],
+      "relativeOnly": false,
+      "current": false,
+      "positive": true
+    },
+    {
+      "ms": [
+        2.366177999999991,
+        2.3142850000000124
+      ],
+      "relativeOnly": false,
+      "current": false,
+      "positive": true
+    },
+    {
+      "ms": [
+        2.3866250000000093,
+        2.4202410000000043
+      ],
+      "relativeOnly": false,
+      "current": false,
+      "positive": true
+    },
+    {
+      "ms": [
+        1.3263589999999965,
+        2.408110999999991
+      ],
+      "relativeOnly": true,
+      "current": false,
+      "positive": true
+    },
+    {
+      "ms": [
+        2.568981000000008,
+        2.3891869999999926
+      ],
+      "relativeOnly": false,
+      "current": false,
+      "positive": true
+    },
+    {
+      "ms": [
+        2.329152999999991,
+        2.282381000000015
+      ],
+      "relativeOnly": false,
+      "current": false,
+      "positive": true
+    },
+    {
+      "ms": [
+        2.2511149999999986,
+        2.279301000000004
+      ],
+      "relativeOnly": false,
+      "current": false,
+      "positive": true
+    },
+    {
+      "ms": [
+        2.336449999999985,
+        2.2753350000000125
+      ],
+      "relativeOnly": false,
+      "current": false,
+      "positive": true
+    },
+    {
+      "ms": [
+        2.224535000000003,
+        2.2670960000000093
+      ],
+      "relativeOnly": false,
+      "current": false,
+      "positive": true
+    },
+    {
+      "ms": [
+        2.2914329999999836,
+        2.3515270000000044
+      ],
+      "relativeOnly": false,
+      "current": false,
+      "positive": true
+    },
+    {
+      "ms": [
+        2.3404939999999783,
+        1.440162999999984
+      ],
+      "relativeOnly": false,
+      "current": false,
+      "positive": true
+    },
+    {
+      "ms": [
+        2.3455109999999877,
+        1.4026170000000207
+      ],
+      "relativeOnly": false,
+      "current": false,
+      "positive": true
+    },
+    {
+      "ms": [
+        2.402042000000023,
+        2.377342999999996
+      ],
+      "relativeOnly": false,
+      "current": false,
+      "positive": true
+    },
+    {
+      "ms": [
+        1.9041649999999777,
+        2.295086999999995
+      ],
+      "relativeOnly": true,
+      "current": false,
+      "positive": true
+    },
+    {
+      "ms": [
+        2.490854999999982,
+        2.680531000000002
+      ],
+      "relativeOnly": false,
+      "current": false,
+      "positive": true
+    },
+    {
+      "ms": [
+        2.456407000000013,
+        2.4005490000000123
+      ],
+      "relativeOnly": false,
+      "current": false,
+      "positive": true
+    },
+    {
+      "ms": [
+        2.3339420000000075,
+        2.3290730000000224
+      ],
+      "relativeOnly": false,
+      "current": false,
+      "positive": true
+    },
+    {
+      "ms": [
+        2.6194519999999955,
+        2.585509000000002
+      ],
+      "relativeOnly": false,
+      "current": false,
+      "positive": true
+    },
+    {
+      "ms": [
+        2.7141870000000097,
+        2.554385999999994
+      ],
+      "relativeOnly": false,
+      "current": false,
+      "positive": true
+    },
+    {
+      "ms": [
+        2.5949919999999906,
+        2.723540000000014
+      ],
+      "relativeOnly": false,
+      "current": false,
+      "positive": true
+    },
+    {
+      "ms": [
+        2.4643219999999815,
+        2.9120029999999986
+      ],
+      "relativeOnly": false,
+      "current": false,
+      "positive": true
+    },
+    {
+      "ms": [
+        2.4899580000000014,
+        2.345572000000004
+      ],
+      "relativeOnly": false,
+      "current": false,
+      "positive": true
+    },
+    {
+      "ms": [
+        2.4262239999999906,
+        2.3861009999999965
+      ],
+      "relativeOnly": false,
+      "current": false,
+      "positive": true
+    },
+    {
+      "ms": [
+        1.352203999999972,
+        2.3991629999999873
+      ],
+      "relativeOnly": true,
+      "current": false,
+      "positive": true
+    },
+    {
+      "ms": [
+        2.4337059999999724,
+        2.456790999999953
+      ],
+      "relativeOnly": false,
+      "current": false,
+      "positive": true
+    },
+    {
+      "ms": [
+        2.4847109999999475,
+        2.536995999999988
+      ],
+      "relativeOnly": false,
+      "current": false,
+      "positive": true
+    },
+    {
+      "ms": [
+        2.370139999999992,
+        2.3064710000000446
+      ],
+      "relativeOnly": false,
+      "current": false,
+      "positive": true
+    },
+    {
+      "ms": [
+        2.278863000000001,
+        2.288277999999991
+      ],
+      "relativeOnly": false,
+      "current": false,
+      "positive": true
+    },
+    {
+      "ms": [
+        2.2897350000000074,
+        2.355889999999988
+      ],
+      "relativeOnly": false,
+      "current": false,
+      "positive": true
+    },
+    {
+      "ms": [
+        2.3208529999999996,
+        2.472666000000004
+      ],
+      "relativeOnly": false,
+      "current": false,
+      "positive": true
+    },
+    {
+      "ms": [
+        2.3865299999999934,
+        2.0571780000000217
+      ],
+      "relativeOnly": false,
+      "current": false,
+      "positive": true
+    },
+    {
+      "ms": [
+        2.5039500000000317,
+        2.5098670000000425
+      ],
+      "relativeOnly": false,
+      "current": false,
+      "positive": true
+    },
+    {
+      "ms": [
+        2.7453330000000165,
+        2.4448849999999993
+      ],
+      "relativeOnly": false,
+      "current": false,
+      "positive": true
+    },
+    {
+      "ms": [
+        2.38886100000002,
+        2.3999729999999886
+      ],
+      "relativeOnly": false,
+      "current": false,
+      "positive": true
+    },
+    {
+      "ms": [
+        2.440078000000028,
+        2.464359999999999
+      ],
+      "relativeOnly": false,
+      "current": false,
+      "positive": true
+    },
+    {
+      "ms": [
+        2.429725000000019,
+        2.375098000000037
+      ],
+      "relativeOnly": false,
+      "current": false,
+      "positive": true
+    },
+    {
+      "ms": [
+        2.3986289999999713,
+        2.360467999999969
+      ],
+      "relativeOnly": false,
+      "current": false,
+      "positive": true
+    }
+  ]
+}

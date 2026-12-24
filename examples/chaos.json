@@ -1,0 +1,4 @@
+[
+ {"id":"before","workflow":"reservations","input":{"booking":"b1"},"tool":"reserve","fault":"timeout-before","expectedWrites":{"b1":1}},
+ {"id":"after","workflow":"reservations","input":{"booking":"b2"},"tool":"reserve","fault":"timeout-after","expectedWrites":{"b2":1}}
+]

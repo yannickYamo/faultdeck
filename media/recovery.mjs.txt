@@ -1,0 +1,4 @@
+// Generated recovery adapter. Review provider lookup and key semantics.
+import { corrected } from "faultdeck";
+import agent from "./retrying.mjs";
+export default corrected(agent, { tool: "reserve", mode: "reconcile" });

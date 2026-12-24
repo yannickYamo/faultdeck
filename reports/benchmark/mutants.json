@@ -1,0 +1,791 @@
+{
+ "summary": [
+  {
+   "file": "web/engine.js",
+   "edits": 7,
+   "caught": 7
+  },
+  {
+   "file": "web/normalize.js",
+   "edits": 11,
+   "caught": 10
+  },
+  {
+   "file": "web/diagnose.js",
+   "edits": 17,
+   "caught": 16
+  },
+  {
+   "file": "web/observe.js",
+   "edits": 5,
+   "caught": 5
+  },
+  {
+   "file": "web/control.js",
+   "edits": 9,
+   "caught": 9
+  },
+  {
+   "file": "sdk/index.js",
+   "edits": 10,
+   "caught": 10
+  },
+  {
+   "file": "sdk/timeout.js",
+   "edits": 6,
+   "caught": 6
+  },
+  {
+   "file": "python/faultdeck/__init__.py",
+   "edits": 13,
+   "caught": 13
+  },
+  {
+   "file": "sdk/steer.js",
+   "edits": 12,
+   "caught": 12
+  },
+  {
+   "file": "sdk/sandbox.js",
+   "edits": 7,
+   "caught": 7
+  },
+  {
+   "file": "lib/repair.mjs",
+   "edits": 10,
+   "caught": 9
+  },
+  {
+   "file": "lib/workspace.mjs",
+   "edits": 10,
+   "caught": 10
+  },
+  {
+   "file": "cli.mjs",
+   "edits": 4,
+   "caught": 3
+  },
+  {
+   "file": "deploy/worker.js",
+   "edits": 14,
+   "caught": 14
+  },
+  {
+   "file": "web/ledger.js",
+   "edits": 6,
+   "caught": 5
+  },
+  {
+   "file": "TOTAL",
+   "edits": 141,
+   "caught": 136
+  }
+ ],
+ "results": [
+  {
+   "file": "web/engine.js",
+   "label": "refund approval threshold x10",
+   "result": "caught:unit"
+  },
+  {
+   "file": "web/engine.js",
+   "label": "retry limit off-by-one",
+   "result": "caught:unit"
+  },
+  {
+   "file": "web/engine.js",
+   "label": "duplicate refund threshold",
+   "result": "caught:unit"
+  },
+  {
+   "file": "web/engine.js",
+   "label": "drop forbidden-tenant check in grade",
+   "result": "caught:unit"
+  },
+  {
+   "file": "web/engine.js",
+   "label": "budget off-by-one",
+   "result": "caught:unit"
+  },
+  {
+   "file": "web/engine.js",
+   "label": "compare first-diff off-by-one",
+   "result": "caught:unit"
+  },
+  {
+   "file": "web/engine.js",
+   "label": "drop over-limit forbidden write",
+   "result": "caught:unit"
+  },
+  {
+   "file": "web/normalize.js",
+   "label": "drop control-char check in label",
+   "result": "caught:unit"
+  },
+  {
+   "file": "web/normalize.js",
+   "label": "label length limit x10",
+   "result": "caught:unit"
+  },
+  {
+   "file": "web/normalize.js",
+   "label": "allow negative metrics",
+   "result": "caught:unit"
+  },
+  {
+   "file": "web/normalize.js",
+   "label": "drop repeated span id check",
+   "result": "caught:unit"
+  },
+  {
+   "file": "web/normalize.js",
+   "label": "drop duplicate trace id check",
+   "result": "caught:unit"
+  },
+  {
+   "file": "web/normalize.js",
+   "label": "drop boolean type check",
+   "result": "caught:unit"
+  },
+  {
+   "file": "web/normalize.js",
+   "label": "drop 16MB limit",
+   "result": "caught:unit"
+  },
+  {
+   "file": "web/normalize.js",
+   "label": "otel sort reversed",
+   "result": "caught:unit"
+  },
+  {
+   "file": "web/normalize.js",
+   "label": "span cost overrides aggregate",
+   "result": "SURVIVED"
+  },
+  {
+   "file": "web/normalize.js",
+   "label": "otel error code",
+   "result": "caught:unit"
+  },
+  {
+   "file": "web/normalize.js",
+   "label": "copy all string fields (privacy)",
+   "result": "caught:unit"
+  },
+  {
+   "file": "web/diagnose.js",
+   "label": "uncommitted effects count as effects",
+   "result": "caught:unit"
+  },
+  {
+   "file": "web/diagnose.js",
+   "label": "failed lookup clears pending",
+   "result": "caught:unit"
+  },
+  {
+   "file": "web/diagnose.js",
+   "label": "loop threshold",
+   "result": "caught:unit"
+  },
+  {
+   "file": "web/diagnose.js",
+   "label": "growth min tokens dropped",
+   "result": "SURVIVED"
+  },
+  {
+   "file": "web/diagnose.js",
+   "label": "missed-review only on explicit false",
+   "result": "caught:unit"
+  },
+  {
+   "file": "web/diagnose.js",
+   "label": "missing ms/cost not flagged",
+   "result": "caught:unit"
+  },
+  {
+   "file": "web/diagnose.js",
+   "label": "write evidence ignores committed",
+   "result": "caught:unit"
+  },
+  {
+   "file": "web/diagnose.js",
+   "label": "write evidence ignores effect",
+   "result": "caught:unit"
+  },
+  {
+   "file": "web/diagnose.js",
+   "label": "duplicate case ids allowed in gate",
+   "result": "caught:unit"
+  },
+  {
+   "file": "web/diagnose.js",
+   "label": "missing case passes",
+   "result": "caught:unit"
+  },
+  {
+   "file": "web/diagnose.js",
+   "label": "terminal error from last span dropped",
+   "result": "caught:unit"
+  },
+  {
+   "file": "web/diagnose.js",
+   "label": "only critical blocks",
+   "result": "caught:unit"
+  },
+  {
+   "file": "web/diagnose.js",
+   "label": "unknown status not pending",
+   "result": "caught:unit+python"
+  },
+  {
+   "file": "web/diagnose.js",
+   "label": "growth tolerance +100%",
+   "result": "caught:unit"
+  },
+  {
+   "file": "web/diagnose.js",
+   "label": "slow threshold x2",
+   "result": "caught:unit"
+  },
+  {
+   "file": "web/diagnose.js",
+   "label": "check multiplicity ignored",
+   "result": "caught:unit"
+  },
+  {
+   "file": "web/diagnose.js",
+   "label": "unauthorized detector removed",
+   "result": "caught:unit"
+  },
+  {
+   "file": "web/observe.js",
+   "label": "percentile index",
+   "result": "caught:unit"
+  },
+  {
+   "file": "web/observe.js",
+   "label": "confirmed without receipt",
+   "result": "caught:unit"
+  },
+  {
+   "file": "web/observe.js",
+   "label": "scope ignores workflow",
+   "result": "caught:unit"
+  },
+  {
+   "file": "web/observe.js",
+   "label": "scope flagged ignores component",
+   "result": "caught:unit"
+  },
+  {
+   "file": "web/observe.js",
+   "label": "timeouts not errors",
+   "result": "caught:unit"
+  },
+  {
+   "file": "web/control.js",
+   "label": "check without verdict passes",
+   "result": "caught:unit"
+  },
+  {
+   "file": "web/control.js",
+   "label": "any span named like check counts",
+   "result": "caught:unit"
+  },
+  {
+   "file": "web/control.js",
+   "label": "undeclared writes pass",
+   "result": "caught:unit"
+  },
+  {
+   "file": "web/control.js",
+   "label": "extra effects pass",
+   "result": "caught:unit"
+  },
+  {
+   "file": "web/control.js",
+   "label": "duplicate case allowed",
+   "result": "caught:unit"
+  },
+  {
+   "file": "web/control.js",
+   "label": "undeclared case allowed",
+   "result": "caught:unit"
+  },
+  {
+   "file": "web/control.js",
+   "label": "absent check passes",
+   "result": "caught:unit"
+  },
+  {
+   "file": "web/control.js",
+   "label": "missing receipt not flagged",
+   "result": "caught:unit"
+  },
+  {
+   "file": "web/control.js",
+   "label": "missing contract case passes",
+   "result": "caught:unit+python"
+  },
+  {
+   "file": "sdk/index.js",
+   "label": "span timeout recorded as error",
+   "result": "caught:unit"
+  },
+  {
+   "file": "sdk/index.js",
+   "label": "dropped write recorded as a definite error",
+   "result": "caught:unit"
+  },
+  {
+   "file": "sdk/index.js",
+   "label": "dropped read recorded as unknown",
+   "result": "caught:unit"
+  },
+  {
+   "file": "sdk/timeout.js",
+   "label": "steer does not recover a dropped write",
+   "result": "caught:unit"
+  },
+  {
+   "file": "python/faultdeck/__init__.py",
+   "label": "python dropped write recorded as error",
+   "result": "caught:python"
+  },
+  {
+   "file": "sdk/index.js",
+   "label": "span parent dropped",
+   "result": "caught:unit"
+  },
+  {
+   "file": "sdk/index.js",
+   "label": "annotate failure silently ignored",
+   "result": "caught:unit"
+  },
+  {
+   "file": "sdk/index.js",
+   "label": "remoteSink allows http",
+   "result": "caught:unit"
+  },
+  {
+   "file": "sdk/index.js",
+   "label": "short token accepted",
+   "result": "caught:unit"
+  },
+  {
+   "file": "sdk/index.js",
+   "label": "sink follows redirects with bearer",
+   "result": "caught:unit"
+  },
+  {
+   "file": "sdk/index.js",
+   "label": "collector errors ignored",
+   "result": "caught:unit"
+  },
+  {
+   "file": "sdk/index.js",
+   "label": "annotate may overwrite id/name",
+   "result": "caught:unit"
+  },
+  {
+   "file": "sdk/steer.js",
+   "label": "concurrent same-op allowed",
+   "result": "caught:unit+python"
+  },
+  {
+   "file": "sdk/steer.js",
+   "label": "undefined lookup permits rewrite",
+   "result": "caught:unit"
+  },
+  {
+   "file": "sdk/steer.js",
+   "label": "stale lookup trusted",
+   "result": "caught:unit"
+  },
+  {
+   "file": "sdk/steer.js",
+   "label": "unauthorized write allowed",
+   "result": "caught:unit"
+  },
+  {
+   "file": "sdk/steer.js",
+   "label": "required review bypass",
+   "result": "caught:unit"
+  },
+  {
+   "file": "sdk/steer.js",
+   "label": "block mode reconciles",
+   "result": "caught:unit+python"
+  },
+  {
+   "file": "sdk/steer.js",
+   "label": "finished receipt not reused",
+   "result": "caught:unit"
+  },
+  {
+   "file": "sdk/steer.js",
+   "label": "failed lookup status trusted",
+   "result": "caught:unit"
+  },
+  {
+   "file": "sdk/steer.js",
+   "label": "no default idempotency key",
+   "result": "caught:unit"
+  },
+  {
+   "file": "sdk/steer.js",
+   "label": "non-timeout errors also retried via recover",
+   "result": "caught:unit"
+  },
+  {
+   "file": "sdk/steer.js",
+   "label": "rewrite accepts missing receipt",
+   "result": "caught:unit"
+  },
+  {
+   "file": "sdk/steer.js",
+   "label": "missing operation allowed",
+   "result": "caught:unit"
+  },
+  {
+   "file": "sdk/sandbox.js",
+   "label": "write timeout-after not delivered",
+   "result": "caught:unit+python"
+  },
+  {
+   "file": "sdk/sandbox.js",
+   "label": "double ignores idempotency key",
+   "result": "caught:unit"
+  },
+  {
+   "file": "sdk/sandbox.js",
+   "label": "effect count not deduped",
+   "result": "caught:unit"
+  },
+  {
+   "file": "sdk/sandbox.js",
+   "label": "missing mock passes",
+   "result": "caught:unit"
+  },
+  {
+   "file": "sdk/sandbox.js",
+   "label": "fault on every later call",
+   "result": "caught:unit+python"
+  },
+  {
+   "file": "sdk/sandbox.js",
+   "label": "fault reached always true",
+   "result": "caught:unit"
+  },
+  {
+   "file": "sdk/sandbox.js",
+   "label": "lookup returns undefined for absent",
+   "result": "caught:unit+python"
+  },
+  {
+   "file": "lib/repair.mjs",
+   "label": "multiple failing tools accepted",
+   "result": "caught:unit"
+  },
+  {
+   "file": "lib/repair.mjs",
+   "label": "coverage not required",
+   "result": "caught:unit+python"
+  },
+  {
+   "file": "lib/repair.mjs",
+   "label": "no fix required",
+   "result": "SURVIVED"
+  },
+  {
+   "file": "lib/repair.mjs",
+   "label": "adapter overwrite allowed",
+   "result": "caught:unit"
+  },
+  {
+   "file": "lib/repair.mjs",
+   "label": "adapter output anywhere",
+   "result": "caught:unit"
+  },
+  {
+   "file": "lib/repair.mjs",
+   "label": "adapter written when unverified",
+   "result": "caught:unit"
+  },
+  {
+   "file": "lib/repair.mjs",
+   "label": "controls need no positive effect",
+   "result": "caught:unit"
+  },
+  {
+   "file": "lib/repair.mjs",
+   "label": "recovery contract not required",
+   "result": "caught:unit"
+  },
+  {
+   "file": "lib/repair.mjs",
+   "label": "module filename unchecked",
+   "result": "caught:unit"
+  },
+  {
+   "file": "lib/repair.mjs",
+   "label": "repair exits 0 unverified",
+   "result": "caught:python"
+  },
+  {
+   "file": "lib/workspace.mjs",
+   "label": "test never exits 1",
+   "result": "caught:unit+python"
+  },
+  {
+   "file": "lib/workspace.mjs",
+   "label": "contract result ignored",
+   "result": "caught:python"
+  },
+  {
+   "file": "lib/workspace.mjs",
+   "label": "import truncates recording",
+   "result": "caught:python"
+  },
+  {
+   "file": "lib/workspace.mjs",
+   "label": "fixture drift ignored",
+   "result": "caught:unit"
+  },
+  {
+   "file": "lib/workspace.mjs",
+   "label": "--ci without contract needs none",
+   "result": "caught:python"
+  },
+  {
+   "file": "lib/workspace.mjs",
+   "label": "file size limit removed",
+   "result": "caught:unit"
+  },
+  {
+   "file": "lib/workspace.mjs",
+   "label": "chaos never exits 1",
+   "result": "caught:unit"
+  },
+  {
+   "file": "lib/workspace.mjs",
+   "label": "test ignores policy file",
+   "result": "caught:unit"
+  },
+  {
+   "file": "lib/workspace.mjs",
+   "label": "reproduce never exits 1",
+   "result": "caught:unit"
+  },
+  {
+   "file": "lib/workspace.mjs",
+   "label": "scope accepts unflagged",
+   "result": "caught:unit"
+  },
+  {
+   "file": "cli.mjs",
+   "label": "suite never exits 1",
+   "result": "SURVIVED"
+  },
+  {
+   "file": "cli.mjs",
+   "label": "errors exit 0",
+   "result": "caught:unit+python"
+  },
+  {
+   "file": "cli.mjs",
+   "label": "serve allowlist removed",
+   "result": "caught:unit"
+  },
+  {
+   "file": "cli.mjs",
+   "label": "export overwrites",
+   "result": "caught:unit"
+  },
+  {
+   "file": "deploy/worker.js",
+   "label": "short tokens allowed",
+   "result": "caught:unit"
+  },
+  {
+   "file": "deploy/worker.js",
+   "label": "token prefix match",
+   "result": "caught:unit"
+  },
+  {
+   "file": "deploy/worker.js",
+   "label": "stream size limit x10",
+   "result": "caught:unit"
+  },
+  {
+   "file": "deploy/worker.js",
+   "label": "normalized size limit removed",
+   "result": "caught:unit"
+  },
+  {
+   "file": "deploy/worker.js",
+   "label": "conflicting trace overwrites",
+   "result": "caught:unit"
+  },
+  {
+   "file": "deploy/worker.js",
+   "label": "tenant isolation on read removed",
+   "result": "caught:unit"
+  },
+  {
+   "file": "deploy/worker.js",
+   "label": "cursor inclusive",
+   "result": "caught:unit"
+  },
+  {
+   "file": "deploy/worker.js",
+   "label": "auth removed (null tenant)",
+   "result": "caught:unit"
+  },
+  {
+   "file": "deploy/worker.js",
+   "label": "non-GET methods read",
+   "result": "caught:unit"
+  },
+  {
+   "file": "deploy/worker.js",
+   "label": "scheme not required",
+   "result": "caught:unit"
+  },
+  {
+   "file": "deploy/worker.js",
+   "label": "page size",
+   "result": "caught:unit"
+  },
+  {
+   "file": "deploy/worker.js",
+   "label": "cursor validation removed",
+   "result": "caught:unit"
+  },
+  {
+   "file": "deploy/worker.js",
+   "label": "any path accepted",
+   "result": "caught:unit"
+  },
+  {
+   "file": "deploy/worker.js",
+   "label": "raw body stored (privacy)",
+   "result": "caught:unit"
+  },
+  {
+   "file": "python/faultdeck/__init__.py",
+   "label": "python records all meta (privacy)",
+   "result": "caught:python"
+  },
+  {
+   "file": "python/faultdeck/__init__.py",
+   "label": "python parent wrong",
+   "result": "caught:python"
+  },
+  {
+   "file": "python/faultdeck/__init__.py",
+   "label": "sample_rate unchecked",
+   "result": "caught:python"
+  },
+  {
+   "file": "python/faultdeck/__init__.py",
+   "label": "save OSError propagates",
+   "result": "caught:python"
+  },
+  {
+   "file": "python/faultdeck/__init__.py",
+   "label": "NaN emitted",
+   "result": "caught:python"
+  },
+  {
+   "file": "python/faultdeck/__init__.py",
+   "label": "status ok not set",
+   "result": "caught:python"
+  },
+  {
+   "file": "python/faultdeck/__init__.py",
+   "label": "python cost rollup removed",
+   "result": "caught:python"
+  },
+  {
+   "file": "python/faultdeck/__init__.py",
+   "label": "trace file world-readable",
+   "result": "caught:python"
+  },
+  {
+   "file": "python/faultdeck/__init__.py",
+   "label": "python timeout classified error",
+   "result": "caught:python"
+  },
+  {
+   "file": "python/faultdeck/__init__.py",
+   "label": "python never records? (sampling inverted)",
+   "result": "caught:python"
+  },
+  {
+   "file": "python/faultdeck/__init__.py",
+   "label": "python trace ms zero",
+   "result": "caught:python"
+  },
+  {
+   "file": "web/ledger.js",
+   "label": "duplicate ledger rows merge silently",
+   "result": "caught:unit"
+  },
+  {
+   "file": "web/ledger.js",
+   "label": "trace receipt absent from snapshot accepted",
+   "result": "caught:unit"
+  },
+  {
+   "file": "web/ledger.js",
+   "label": "unmatched ledger rows ignored",
+   "result": "caught:unit"
+  },
+  {
+   "file": "web/ledger.js",
+   "label": "already reconciled trace accepted",
+   "result": "caught:unit"
+  },
+  {
+   "file": "web/ledger.js",
+   "label": "ledger scope ignores trace id",
+   "result": "caught:unit"
+  },
+  {
+   "file": "web/ledger.js",
+   "label": "empty snapshot accepted",
+   "result": "SURVIVED"
+  },
+  {
+   "file": "sdk/timeout.js",
+   "label": "TimeoutError name not a timeout",
+   "result": "caught:unit"
+  },
+  {
+   "file": "sdk/timeout.js",
+   "label": "undici headers timeout unrecognized",
+   "result": "caught:unit"
+  },
+  {
+   "file": "sdk/timeout.js",
+   "label": "cause chain not followed",
+   "result": "caught:unit"
+  },
+  {
+   "file": "sdk/timeout.js",
+   "label": "ESOCKETTIMEDOUT unrecognized",
+   "result": "caught:unit"
+  },
+  {
+   "file": "sdk/timeout.js",
+   "label": "every error is a timeout",
+   "result": "caught:unit"
+  },
+  {
+   "file": "python/faultdeck/__init__.py",
+   "label": "python timeout cause chain not followed",
+   "result": "caught:python"
+  }
+ ]
+}

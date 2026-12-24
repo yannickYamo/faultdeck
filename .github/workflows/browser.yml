@@ -1,0 +1,33 @@
+name: Offline experience
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  walk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: npm ci --ignore-scripts
+      - run: pip install ruff==0.16.10
+      - run: ruff check python tests examples experiment && npm run test:python
+      - run: npm run lint && npm run typecheck
+      - run: node cli.mjs test examples/after.jsonl examples/before.jsonl --contract examples/contract.json --ci
+      - run: npm test && node cli.mjs audit && node experiment/embed.mjs && npm run build && git diff --exit-code
+      - run: bash media/record.sh && git diff --exit-code -- media
+      - run: python3 experiment/mutations.py > /tmp/mutations.json && diff reports/provider/mutations.json /tmp/mutations.json
+      - run: node tests/ui.mjs
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: faultdeck-browser
+          path: browser-report/
+          if-no-files-found: warn

@@ -1,0 +1,79 @@
+name: Propose tested agent recovery
+on:
+  workflow_dispatch:
+    inputs:
+      agent:
+        description: Trusted tracked agent module
+        default: examples/retrying.mjs
+        required: true
+      cases:
+        description: Scenarios
+        default: examples/trial.json
+        required: true
+      contract:
+        description: Outcome contract
+        default: examples/outcomes.json
+        required: true
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Generate and exercise adapter
+        env:
+          AGENT: ${{ inputs.agent }}
+          CASES: ${{ inputs.cases }}
+          CONTRACT: ${{ inputs.contract }}
+        run: |
+          set -eu
+          for file in "$AGENT" "$CASES" "$CONTRACT"; do
+            [[ "$file" =~ ^[a-zA-Z0-9_][a-zA-Z0-9_./-]*$ && "$file" != *..* ]]
+            git ls-files --error-unmatch -- "$file"
+          done
+          out="$AGENT.recovery.mjs"
+          node cli.mjs repair "$AGENT" "$CASES" "$CONTRACT" "$out" > report.json
+          node cli.mjs chaos "$AGENT" "$CASES" > original.jsonl || test "$?" = 1
+          node cli.mjs chaos "$out" "$CASES" > fixed.jsonl
+          node cli.mjs test fixed.jsonl original.jsonl --contract "$CONTRACT" --ci
+          mkdir proposal
+          cp "$out" proposal/recovery.mjs
+          cp report.json proposal/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: proposal
+          path: proposal
+  propose:
+    needs: verify
+    permissions:
+      contents: write
+      pull-requests: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: proposal
+          path: proposal
+      - name: Open draft for review
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AGENT: ${{ inputs.agent }}
+          BASE: ${{ github.event.repository.default_branch }}
+        run: |
+          set -eu
+          branch="faultdeck/recovery-$GITHUB_RUN_ID"
+          git switch -c "$branch"
+          cp --no-clobber proposal/recovery.mjs "$AGENT.recovery.mjs"
+          git add -- "$AGENT.recovery.mjs"
+          git -c user.name=faultdeck -c user.email=bot@users.noreply.github.com commit -m "Propose tested recovery adapter"
+          git push origin "$branch"
+          gh pr create --draft --base "$BASE" --head "$branch" --title "Review agent recovery adapter" --body "Verify authoritative lookup, receipt format and idempotency before adoption. See the proposal report in $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID."

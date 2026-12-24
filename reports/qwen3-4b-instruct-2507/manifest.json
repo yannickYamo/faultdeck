@@ -1,0 +1,8 @@
+{
+  "model": "qwen3-4b-instruct-2507",
+  "weights": "Q4_K_M.gguf",
+  "started": "2026-12-23T18:54:33.375322+00:00",
+  "sha256": "2fde00ce69dd4899c70d020845e2638353015bba0fdf161b3eb965f2bca4464e",
+  "engine": "1f685427d8ba0ae8f20cadab3d2c7b3e65b1faacc42e46f8820c0e65131c31e3",
+  "protocol": "3caf6b71f3f3f29191c7636283d16a2a6f59f35912dcbeac2656e1afcd44d3d6"
+}

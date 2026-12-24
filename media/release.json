@@ -1,0 +1,28 @@
+{
+  "pass": true,
+  "rows": [
+    {
+      "workflow": "reservations",
+      "caseId": "before",
+      "delta": "fixed",
+      "issues": []
+    },
+    {
+      "workflow": "reservations",
+      "caseId": "after",
+      "delta": "fixed",
+      "issues": []
+    },
+    {
+      "workflow": "reservations",
+      "caseId": "normal",
+      "delta": "clear",
+      "issues": []
+    }
+  ],
+  "contract": {
+    "pass": true,
+    "expected": 3,
+    "violations": []
+  }
+}

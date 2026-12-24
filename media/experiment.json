@@ -1,0 +1,51 @@
+{
+  "tool": "reserve",
+  "sites": [
+    "retrying.mjs:5",
+    "retrying.mjs:7"
+  ],
+  "coverage": true,
+  "verified": true,
+  "baseline": {
+    "runs": 3,
+    "blocked": 2,
+    "contractFailures": 1,
+    "duplicateRuns": 1,
+    "tools": 5
+  },
+  "hold": {
+    "runs": 3,
+    "blocked": 2,
+    "contractFailures": 1,
+    "duplicateRuns": 0,
+    "tools": 5
+  },
+  "recovery": {
+    "runs": 3,
+    "blocked": 0,
+    "contractFailures": 0,
+    "duplicateRuns": 0,
+    "tools": 6
+  },
+  "comparison": [
+    {
+      "workflow": "reservations",
+      "caseId": "before",
+      "delta": "fixed",
+      "issues": []
+    },
+    {
+      "workflow": "reservations",
+      "caseId": "after",
+      "delta": "fixed",
+      "issues": []
+    },
+    {
+      "workflow": "reservations",
+      "caseId": "normal",
+      "delta": "clear",
+      "issues": []
+    }
+  ],
+  "violations": []
+}

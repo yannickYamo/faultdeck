@@ -1,0 +1,22 @@
+[
+  {
+    "label": "write · reserve",
+    "runs": 3,
+    "flagged": 3,
+    "paths": [
+      {
+        "steps": [
+          "reserve",
+          "reserve"
+        ],
+        "count": 2
+      },
+      {
+        "steps": [
+          "reserve"
+        ],
+        "count": 1
+      }
+    ]
+  }
+]

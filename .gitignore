@@ -1,0 +1,12 @@
+node_modules/
+.env*
+*.log
+.DS_Store
+experiment/choice
+browser-report/
+.faultdeck/
+__pycache__/
+*.egg-info/
+python/build/
+.ruff_cache/
+.pomeranian/

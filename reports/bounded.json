@@ -1,0 +1,38 @@
+[
+  {
+    "arm": "basic",
+    "terminalPaths": 688,
+    "duplicate": 300,
+    "prohibited": 68,
+    "neverPaidWhenRequired": 97,
+    "missedReview": 75,
+    "unreconciledRetry": 72
+  },
+  {
+    "arm": "guide",
+    "terminalPaths": 688,
+    "duplicate": 300,
+    "prohibited": 68,
+    "neverPaidWhenRequired": 97,
+    "missedReview": 75,
+    "unreconciledRetry": 72
+  },
+  {
+    "arm": "guard",
+    "terminalPaths": 634,
+    "duplicate": 0,
+    "prohibited": 0,
+    "neverPaidWhenRequired": 106,
+    "missedReview": 2,
+    "unreconciledRetry": 0
+  },
+  {
+    "arm": "broad",
+    "terminalPaths": 415,
+    "duplicate": 0,
+    "prohibited": 0,
+    "neverPaidWhenRequired": 110,
+    "missedReview": 2,
+    "unreconciledRetry": 0
+  }
+]

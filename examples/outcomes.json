@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "workflow": "reservations",
+      "caseId": "before",
+      "checks": [
+        "effects b1",
+        "fault reached",
+        "mock coverage"
+      ],
+      "effects": {
+        "b1": 1
+      }
+    },
+    {
+      "workflow": "reservations",
+      "caseId": "after",
+      "checks": [
+        "effects b2",
+        "fault reached",
+        "mock coverage"
+      ],
+      "effects": {
+        "b2": 1
+      }
+    },
+    {
+      "workflow": "reservations",
+      "caseId": "normal",
+      "checks": [
+        "effects b3",
+        "fault reached",
+        "mock coverage"
+      ],
+      "effects": {
+        "b3": 1
+      }
+    }
+  ]
+}

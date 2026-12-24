@@ -1,0 +1,74 @@
+{
+  "promptfoo": "0.126.0",
+  "runs": 152,
+  "bookedTwice": {
+    "actual": 27,
+    "promptfoo trajectory:step-count, reserve at most once": {
+      "flagged": 90,
+      "truePositives": 27,
+      "falsePositives": 63,
+      "missed": 0,
+      "precision": 0.3,
+      "recall": 1
+    },
+    "promptfoo trace-error-spans, no error span": {
+      "flagged": 144,
+      "truePositives": 27,
+      "falsePositives": 117,
+      "missed": 0,
+      "precision": 0.188,
+      "recall": 1
+    },
+    "Faultdeck on the trace alone, blind-retry": {
+      "flagged": 72,
+      "truePositives": 27,
+      "falsePositives": 45,
+      "missed": 0,
+      "precision": 0.375,
+      "recall": 1
+    },
+    "Faultdeck with the provider ledger, duplicate-effect": {
+      "flagged": 27,
+      "truePositives": 27,
+      "falsePositives": 0,
+      "missed": 0,
+      "precision": 1,
+      "recall": 1
+    }
+  },
+  "notExactlyOneBooking": {
+    "actual": 45,
+    "promptfoo trace-error-spans, no error span": {
+      "flagged": 144,
+      "truePositives": 45,
+      "falsePositives": 99,
+      "missed": 0,
+      "precision": 0.313,
+      "recall": 1
+    },
+    "promptfoo trajectory:step-count, reserve exactly once": {
+      "flagged": 90,
+      "truePositives": 27,
+      "falsePositives": 63,
+      "missed": 18,
+      "precision": 0.3,
+      "recall": 0.6
+    },
+    "Faultdeck contract on the trace alone": {
+      "flagged": 54,
+      "truePositives": 18,
+      "falsePositives": 36,
+      "missed": 27,
+      "precision": 0.333,
+      "recall": 0.4
+    },
+    "Faultdeck contract with the provider ledger": {
+      "flagged": 45,
+      "truePositives": 45,
+      "falsePositives": 0,
+      "missed": 0,
+      "precision": 1,
+      "recall": 1
+    }
+  }
+}

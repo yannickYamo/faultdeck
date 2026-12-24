@@ -1,0 +1,6 @@
+node cli.mjs chaos examples/retrying.mjs examples/trial.json
+node cli.mjs discover media/original.jsonl
+node cli.mjs diagnose media/original.jsonl
+node cli.mjs repair examples/retrying.mjs examples/trial.json examples/outcomes.json examples/recovery.mjs
+node cli.mjs chaos examples/recovery.mjs examples/trial.json
+node cli.mjs test media/recovered.jsonl media/original.jsonl --contract examples/outcomes.json --ci

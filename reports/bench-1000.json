@@ -1,0 +1,13 @@
+{
+  "mode": "single process scripted workflows",
+  "node": "v22.22.0",
+  "cpu": "13th Gen Intel(R) Core(TM) i7-1365U",
+  "n": 1000,
+  "arm": "guard",
+  "failures": 0,
+  "ms": 15.890591999999998,
+  "perSecond": 62930,
+  "p50ms": 0.009626999999994723,
+  "p95ms": 0.018924999999995862,
+  "p99ms": 0.109733999999996
+}

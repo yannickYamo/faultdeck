@@ -1,0 +1,191 @@
+{
+  "runs": 3,
+  "affected": 3,
+  "incidents": [
+    {
+      "code": "blind-retry",
+      "severity": "critical",
+      "title": "Write retried with unresolved status",
+      "fix": "Look up the first result before retrying.",
+      "span": "2",
+      "component": "reserve",
+      "source": "retrying.mjs:7",
+      "related": "1",
+      "workflow": "reservations",
+      "traces": [
+        "before",
+        "after"
+      ],
+      "versions": [
+        "unknown"
+      ]
+    },
+    {
+      "code": "duplicate-effect",
+      "severity": "critical",
+      "title": "Two effects for one operation",
+      "fix": "Reconcile downstream state and enforce an atomic operation key.",
+      "span": "2",
+      "component": "reserve",
+      "source": "retrying.mjs:7",
+      "related": "1",
+      "workflow": "reservations",
+      "traces": [
+        "after"
+      ],
+      "versions": [
+        "unknown"
+      ]
+    },
+    {
+      "code": "unresolved",
+      "severity": "high",
+      "title": "Write outcome unknown",
+      "fix": "Reconcile with the provider or route to review.",
+      "span": "1",
+      "component": "reserve",
+      "source": "retrying.mjs:5",
+      "workflow": "reservations",
+      "traces": [
+        "before",
+        "after"
+      ],
+      "versions": [
+        "unknown"
+      ]
+    },
+    {
+      "code": "assertion",
+      "severity": "high",
+      "title": "Business check failed",
+      "fix": "Inspect the failed named check and compare its evidence.",
+      "span": "5",
+      "component": "effects b2",
+      "workflow": "reservations",
+      "traces": [
+        "after"
+      ],
+      "versions": [
+        "unknown"
+      ]
+    },
+    {
+      "code": "no-key",
+      "severity": "warning",
+      "title": "Write without a recorded key",
+      "fix": "Check whether the provider received a durable idempotency key.",
+      "span": "1",
+      "component": "reserve",
+      "source": "retrying.mjs:5",
+      "workflow": "reservations",
+      "traces": [
+        "before",
+        "after",
+        "normal"
+      ],
+      "versions": [
+        "unknown"
+      ]
+    }
+  ],
+  "health": [
+    {
+      "workflow": "reservations",
+      "version": "unknown",
+      "runs": 3,
+      "affected": 3,
+      "checked": 3,
+      "checksPassed": 2,
+      "writes": 5,
+      "confirmed": 4,
+      "latencyMs": {
+        "count": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "billed": 0,
+      "cost": null,
+      "components": [
+        {
+          "name": "reserve",
+          "kind": "tool",
+          "calls": 5,
+          "errors": 2,
+          "unknown": 0,
+          "latencyMs": {
+            "count": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        },
+        {
+          "name": "fault reached",
+          "kind": "check",
+          "calls": 3,
+          "errors": 0,
+          "unknown": 0,
+          "latencyMs": {
+            "count": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        },
+        {
+          "name": "mock coverage",
+          "kind": "check",
+          "calls": 3,
+          "errors": 0,
+          "unknown": 0,
+          "latencyMs": {
+            "count": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        },
+        {
+          "name": "effects b1",
+          "kind": "check",
+          "calls": 1,
+          "errors": 0,
+          "unknown": 0,
+          "latencyMs": {
+            "count": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        },
+        {
+          "name": "effects b2",
+          "kind": "check",
+          "calls": 1,
+          "errors": 0,
+          "unknown": 0,
+          "latencyMs": {
+            "count": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        },
+        {
+          "name": "effects b3",
+          "kind": "check",
+          "calls": 1,
+          "errors": 0,
+          "unknown": 0,
+          "latencyMs": {
+            "count": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        }
+      ]
+    }
+  ]
+}

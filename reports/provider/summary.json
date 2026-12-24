@@ -1,0 +1,19 @@
+{
+  "runs": 36,
+  "timeoutFamilies": [
+    "ETIMEDOUT",
+    "ECONNABORTED",
+    "UND_ERR_HEADERS_TIMEOUT",
+    "UND_ERR_BODY_TIMEOUT",
+    "UND_ERR_CONNECT_TIMEOUT",
+    "TimeoutError"
+  ],
+  "rawDetections": 0,
+  "blindRetries": 12,
+  "providerDuplicates": 6,
+  "joinedDetections": 6,
+  "falsePositives": 0,
+  "guardedRuns": 18,
+  "guardedSingleEffects": 18,
+  "guardedBlocked": 0
+}

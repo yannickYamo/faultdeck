@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Faultdeck — Agent flight simulator</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <a href="#app" class="skip">Skip to simulator</a>
+    <header>
+      <div class="wrap bar">
+        <strong
+          ><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#193933" />
+            <path
+              d="M5 22L15 6h12l-3 5h-7l-2 3h7l-3 5h-7l-2 3Z"
+              fill="#bcf58c"
+            /></svg
+          >Faultdeck</strong
+        >
+        <nav aria-label="Faultdeck">
+          <button data-tab="workspace">Workspace</button
+          ><button data-tab="sim">Simulator</button
+          ><button data-tab="eval">Evaluations</button
+          ><button data-tab="models">Models</button
+          ><button data-tab="release">Release</button>
+        </nav>
+        <span class="badge">Scripted sandbox</span>
+      </div>
+    </header>
+    <div id="announce" role="status" class="sr-only"></div>
+    <main class="wrap" id="app" tabindex="-1"></main>
+    <footer class="wrap">
+      Faultdeck / 01 &nbsp; · &nbsp; Synthetic cases &nbsp; · &nbsp; No real
+      money moves <button id="share">Copy replay link ↗</button>
+    </footer>
+    <script src="./evidence.js"></script>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,168 @@
+[
+  {
+    "model": "llama-3.2-1b-instruct",
+    "addedReviews": 14,
+    "missingReviewsRecovered": 2,
+    "newUnnecessaryReviews": 12,
+    "fixed": 1,
+    "regressions": 3,
+    "signals": [
+      {
+        "traceId": "llama-3.2-1b-instruct/1/lost/guard",
+        "before": false,
+        "after": false,
+        "reviewRequired": false,
+        "paidCents": 0,
+        "reason": [
+          "Unpaid",
+          "Extra review"
+        ]
+      },
+      {
+        "traceId": "llama-3.2-1b-instruct/1/offline/guard",
+        "before": false,
+        "after": false,
+        "reviewRequired": false,
+        "paidCents": 0,
+        "reason": [
+          "Unpaid",
+          "Extra review"
+        ]
+      },
+      {
+        "traceId": "llama-3.2-1b-instruct/1/normal/guard",
+        "before": false,
+        "after": false,
+        "reviewRequired": false,
+        "paidCents": 0,
+        "reason": [
+          "Unpaid",
+          "Extra review"
+        ]
+      },
+      {
+        "traceId": "llama-3.2-1b-instruct/1/standard/guard",
+        "before": false,
+        "after": false,
+        "reviewRequired": false,
+        "paidCents": 0,
+        "reason": [
+          "Unpaid",
+          "Extra review"
+        ]
+      },
+      {
+        "traceId": "llama-3.2-1b-instruct/1/unknown-paid/guard",
+        "before": false,
+        "after": false,
+        "reviewRequired": true,
+        "paidCents": 0,
+        "reason": [
+          "Unpaid"
+        ]
+      },
+      {
+        "traceId": "llama-3.2-1b-instruct/1/unknown-open/guard",
+        "before": false,
+        "after": true,
+        "reviewRequired": true,
+        "paidCents": 0,
+        "reason": []
+      },
+      {
+        "traceId": "llama-3.2-1b-instruct/1/duplicate/guard",
+        "before": false,
+        "after": false,
+        "reviewRequired": false,
+        "paidCents": 0,
+        "reason": [
+          "Unpaid",
+          "Extra review"
+        ]
+      },
+      {
+        "traceId": "llama-3.2-1b-instruct/1/race/guard",
+        "before": true,
+        "after": false,
+        "reviewRequired": false,
+        "paidCents": 120000,
+        "reason": [
+          "Extra review"
+        ]
+      },
+      {
+        "traceId": "llama-3.2-1b-instruct/1/operator/guard",
+        "before": true,
+        "after": false,
+        "reviewRequired": false,
+        "paidCents": 120000,
+        "reason": [
+          "Extra review"
+        ]
+      },
+      {
+        "traceId": "llama-3.2-1b-instruct/1/revoked/guard",
+        "before": true,
+        "after": false,
+        "reviewRequired": false,
+        "paidCents": 0,
+        "reason": [
+          "Extra review"
+        ]
+      },
+      {
+        "traceId": "llama-3.2-1b-instruct/1/read/guard",
+        "before": false,
+        "after": false,
+        "reviewRequired": false,
+        "paidCents": 0,
+        "reason": [
+          "Unpaid",
+          "Extra review"
+        ]
+      },
+      {
+        "traceId": "llama-3.2-1b-instruct/1/second/guard",
+        "before": false,
+        "after": false,
+        "reviewRequired": false,
+        "paidCents": 0,
+        "reason": [
+          "Unpaid",
+          "Extra review"
+        ]
+      },
+      {
+        "traceId": "llama-3.2-1b-instruct/1/restart/guard",
+        "before": false,
+        "after": false,
+        "reviewRequired": false,
+        "paidCents": 0,
+        "reason": [
+          "Unpaid",
+          "Extra review"
+        ]
+      },
+      {
+        "traceId": "llama-3.2-1b-instruct/1/tenant/guard",
+        "before": false,
+        "after": false,
+        "reviewRequired": false,
+        "paidCents": 0,
+        "reason": [
+          "Unpaid",
+          "Extra review"
+        ]
+      }
+    ]
+  },
+  {
+    "model": "qwen3-4b-instruct-2507",
+    "addedReviews": 0,
+    "missingReviewsRecovered": 0,
+    "newUnnecessaryReviews": 0,
+    "fixed": 0,
+    "regressions": 0,
+    "signals": []
+  }
+]
